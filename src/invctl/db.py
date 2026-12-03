@@ -58,7 +58,7 @@ class Inventory:
         self._conn.execute("PRAGMA foreign_keys = ON")
         self._conn.executescript(SCHEMA)
 
-    def __enter__(self) -> "Inventory":
+    def __enter__(self) -> Inventory:
         return self
 
     def __exit__(self, *exc_info) -> None:

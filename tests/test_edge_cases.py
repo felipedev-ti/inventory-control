@@ -91,7 +91,8 @@ class CliEdgeTests(unittest.TestCase):
     def test_module_smoke(self):
         result = subprocess.run(
             [sys.executable, "-m", "invctl", "--version"],
-            capture_output=True, text=True,
+            capture_output=True,
+            text=True,
         )
         self.assertEqual(result.returncode, 0)
         self.assertIn("invctl", result.stdout)
