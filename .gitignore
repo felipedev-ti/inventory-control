@@ -6,3 +6,5 @@ build/
 dist/
 *.db
 .vscode/
+.ruff_cache/
+.mypy_cache/

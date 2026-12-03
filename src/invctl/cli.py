@@ -27,6 +27,13 @@ def positive_int(value: str) -> int:
     return number
 
 
+def non_negative_int(value: str) -> int:
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError("must not be negative")
+    return number
+
+
 def print_table(headers: list[str], rows: list[list[str]]) -> None:
     widths = [max(len(str(x)) for x in col) for col in zip(headers, *rows)]
     line = "  ".join(h.ljust(w) for h, w in zip(headers, widths))
@@ -111,20 +118,31 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="invctl", description="Command-line inventory control (standard library only)."
     )
-    parser.add_argument("--db", type=Path, default=default_db_path(),
-                        help="database file (default: $INVCTL_DB or XDG data dir)")
+    parser.add_argument(
+        "--db",
+        type=Path,
+        default=default_db_path(),
+        help="database file (default: $INVCTL_DB or XDG data dir)",
+    )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("add", help="register a new item")
     p.add_argument("sku")
     p.add_argument("name")
-    p.add_argument("--min", type=int, default=0, dest="min_quantity",
-                   help="minimum quantity before the item is flagged as low")
+    p.add_argument(
+        "--min",
+        type=non_negative_int,
+        default=0,
+        dest="min_quantity",
+        help="minimum quantity before the item is flagged as low",
+    )
     p.set_defaults(func=cmd_add)
 
-    for name, func, text in (("in", cmd_in, "register stock entering"),
-                             ("out", cmd_out, "register stock leaving")):
+    for name, func, text in (
+        ("in", cmd_in, "register stock entering"),
+        ("out", cmd_out, "register stock leaving"),
+    ):
         p = sub.add_parser(name, help=text)
         p.add_argument("sku")
         p.add_argument("quantity", type=positive_int)
