@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invctl"
+dynamic = ["version"]
+description = "Command-line inventory control in pure Python (standard library only)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Felipe Busquets Carreira" }]
+keywords = ["inventory", "cli", "sqlite", "stdlib"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://github.com/felipedev-ti/inventory-control"
+
+[project.scripts]
+invctl = "invctl.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "invctl.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
