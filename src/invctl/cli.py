@@ -27,6 +27,13 @@ def positive_int(value: str) -> int:
     return number
 
 
+def non_negative_int(value: str) -> int:
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError("must not be negative")
+    return number
+
+
 def print_table(headers: list[str], rows: list[list[str]]) -> None:
     widths = [max(len(str(x)) for x in col) for col in zip(headers, *rows)]
     line = "  ".join(h.ljust(w) for h, w in zip(headers, widths))
@@ -119,7 +126,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("add", help="register a new item")
     p.add_argument("sku")
     p.add_argument("name")
-    p.add_argument("--min", type=int, default=0, dest="min_quantity",
+    p.add_argument("--min", type=non_negative_int, default=0, dest="min_quantity",
                    help="minimum quantity before the item is flagged as low")
     p.set_defaults(func=cmd_add)
 

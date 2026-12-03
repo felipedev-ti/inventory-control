@@ -68,6 +68,11 @@ class Inventory:
         self._conn.close()
 
     def add_item(self, sku: str, name: str, min_quantity: int = 0) -> Item:
+        sku, name = sku.strip(), name.strip()
+        if not sku or not name:
+            raise InventoryError("SKU and name must not be empty")
+        if min_quantity < 0:
+            raise InventoryError("minimum quantity must not be negative")
         try:
             with self._conn:
                 self._conn.execute(
@@ -75,7 +80,7 @@ class Inventory:
                     (sku, name, min_quantity),
                 )
         except sqlite3.IntegrityError as exc:
-            raise InventoryError(f"item '{sku}' already exists or is invalid") from exc
+            raise InventoryError(f"item '{sku}' already exists") from exc
         return self.get(sku)
 
     def get(self, sku: str) -> Item:
